@@ -15,6 +15,10 @@ has to say why, and anything production-shaped **stops dead until a human
 approves it** in [1Claw](https://1claw.co). Root and admin credentials are
 never released at all. Everything that happens is audited either way.
 
+**Live demo: https://gateclaw.netlify.app** — press the gated request and it
+opens a real approval in 1Claw and waits for a human. Nothing on that page is
+a mock-up.
+
 Built on 1Claw's approvals, policies and audit trail.
 
 ---
@@ -208,3 +212,19 @@ security add-generic-password -a "$USER" -s clawgate-1claw -w
   governs *acquisition*, not what happens afterwards.
 - Approval fatigue is real. Gate the paths that deserve it; `dev/**` and
   `test/**` are open by default for exactly this reason.
+
+---
+
+## Credits
+
+Interface informed by developer-tool patterns on [Mobbin](https://mobbin.com):
+the dark hero with a single accent word from
+[Modal](https://mobbin.com/screens/fa75138f-7ba1-4f9e-a5a0-d1c150ffe76e) and
+[Graphite](https://mobbin.com/screens/b2c0cbe1-9772-446d-9f79-f613be2529c7),
+the framed request/response playground from
+[Exa](https://mobbin.com/screens/3fe632ce-c54b-465a-9465-ca8570b7431c) and
+[Cohere](https://mobbin.com/screens/331734d3-ce1d-4250-9431-cce2a9fcc367),
+the side-by-side comparison from
+[LangChain](https://mobbin.com/screens/a29b8703-23ed-45d9-ab6c-9327bf5df3df),
+and the zero-trust framing of
+[Twingate](https://mobbin.com/screens/2952c72d-0834-4359-ae7f-8cd8ac6f95f7).
