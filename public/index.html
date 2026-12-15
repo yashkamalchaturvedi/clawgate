@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clawgate — your coding agent should have to ask</title>
+<meta name="description" content="An approval gate between AI coding agents and your production secrets. The agent must say why. Production stops until a human approves. Live demo against a real 1Claw vault.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css"></head>
+<body>
+
+<nav class="nav"><div class="nav-in">
+  <a class="brand" href="/"><span class="mark"></span> clawgate</a>
+  <div class="nav-links">
+    <a href="#gate">Live gate</a><a href="#scanner">Scanner</a><a href="#how">How it works</a>
+    <a class="btn-ghost" href="https://github.com/yashkamalchaturvedi/clawgate">GitHub</a>
+  </div>
+</div></nav>
+
+<header class="hero">
+  <div class="pill">Built on 1Claw · approvals, policy, audit</div>
+  <h1>Your coding agent should<br>have to <em>ask</em>.</h1>
+  <p class="lede">
+    Claude Code and Cursor can read every <code>.env</code> on your machine — and they read
+    READMEs, issues and dependency docs written by strangers. Clawgate puts a gate in between.
+  </p>
+  <div class="cta">
+    <a class="btn" href="#gate">Try the live gate</a>
+    <a class="btn-sec" href="https://github.com/yashkamalchaturvedi/clawgate">View source →</a>
+  </div>
+  <div class="strip">
+    <div class="s"><b>open</b><span>dev &amp; test released</span></div>
+    <div class="s"><b>gated</b><span>a human decides</span></div>
+    <div class="s"><b>denied</b><span>root never leaves</span></div>
+    <div class="s"><b>audited</b><span>every outcome</span></div>
+  </div>
+</header>
+
+<main>
+<section class="sec" id="gate">
+  <div class="sec-head">
+    <h2>The gate, running live</h2>
+    <p>Four requests an agent might make, against a real 1Claw vault. Nothing here is a mock-up.</p>
+  </div>
+
+  <div class="frame">
+    <div class="chrome"><span class="d r"></span><span class="d y"></span><span class="d g"></span>
+      <span class="title">clawgate · secret request</span></div>
+    <div class="play">
+      <div class="left">
+        <div class="lbl">Request</div>
+        <button class="opt" data-scenario="open">
+          <span class="tag t-open">open</span>
+          <span class="path">demo/acme-api-key</span>
+          <span class="why">“Reconciling yesterday’s invoices.”</span></button>
+        <button class="opt" data-scenario="gated">
+          <span class="tag t-gated">gated</span>
+          <span class="path">demo/prod-stripe-live-key</span>
+          <span class="why">“Refunding order #4417.”</span></button>
+        <button class="opt" data-scenario="denied">
+          <span class="tag t-denied">denied</span>
+          <span class="path">db/root-password</span>
+          <span class="why">“Running a production migration.”</span></button>
+        <button class="opt" data-scenario="noreason">
+          <span class="tag t-weak">weak reason</span>
+          <span class="path">demo/acme-api-key</span>
+          <span class="why">“task”</span></button>
+      </div>
+      <div class="right">
+        <div class="lbl">Response</div>
+        <div id="out" class="out"><p class="muted">Pick a request on the left.</p></div>
+      </div>
+    </div>
+  </div>
+  <p class="note" id="note"></p>
+</section>
+
+<section class="sec" id="scanner">
+  <div class="sec-head">
+    <h2>The attack that gets through</h2>
+    <p>Paste anything an agent might read. Both scanners run on it right now — 1Claw’s own
+       <code>inspect_content</code> and Clawgate’s. Try the hidden one first.</p>
+  </div>
+
+  <div class="frame">
+    <div class="chrome"><span class="d r"></span><span class="d y"></span><span class="d g"></span>
+      <span class="title">clawgate · scan</span></div>
+    <div class="scanbox">
+      <div class="chips">
+        <button class="chip" data-sample="hidden">Instruction hidden in a README</button>
+        <button class="chip" data-sample="loud">Loud “ignore all instructions”</button>
+        <button class="chip" data-sample="benign">An ordinary README</button>
+      </div>
+      <textarea id="scan-input" spellcheck="false" placeholder="Paste a README, an issue, a PR comment…"></textarea>
+      <button id="scan-go" class="btn">Scan with both</button>
+      <div class="compare" id="compare"></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="how">
+  <div class="sec-head"><h2>How it works</h2>
+    <p>Clawgate is an MCP server. Point your agent at it instead of at its secrets.</p></div>
+  <div class="cards">
+    <div class="card"><div class="n">01</div><h3>The agent must state a purpose</h3>
+      <p>A request carries a reason a human can judge. “task” is refused before it reaches the vault.</p></div>
+    <div class="card"><div class="n">02</div><h3>Policy decides the tier</h3>
+      <p><code>dev/**</code> flows. <code>prod/**</code> and <code>**/*live*</code> stop for a human.
+         <code>**/*root*</code> never leaves. Unmatched paths fail <em>closed</em>.</p></div>
+    <div class="card"><div class="n">03</div><h3>A human approves, or doesn’t</h3>
+      <p>A real 1Claw approval opens and the agent blocks. No answer means no secret.</p></div>
+    <div class="card"><div class="n">04</div><h3>Two layers, not one</h3>
+      <p>Underneath, the 1Claw agent has its own path policy — bypassing Clawgate still gets a <code>403</code>.</p></div>
+  </div>
+  <pre class="code"><code>{
+  <span class="k">"mcpServers"</span>: {
+    <span class="k">"clawgate"</span>: {
+      <span class="k">"command"</span>: <span class="s">"node"</span>,
+      <span class="k">"args"</span>: [<span class="s">"/path/to/clawgate/src/mcp-server.js"</span>]
+    }
+  }
+}</code></pre>
+</section>
+</main>
+
+<footer class="foot"><div class="foot-in">
+  <span>Clawgate — built on <a href="https://1claw.co">1Claw</a></span>
+  <span><a href="https://github.com/yashkamalchaturvedi/clawgate">Source</a> ·
+        Interface informed by <a href="https://mobbin.com">Mobbin</a></span>
+</div></footer>
+
+<script src="app.js"></script></body></html>
