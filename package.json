@@ -1,0 +1,16 @@
+{
+  "name": "clawgate",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "An approval gate between AI agents and your production secrets.",
+  "bin": { "clawgate": "./src/mcp-server.js" },
+  "scripts": {
+    "mcp": "node src/mcp-server.js",
+    "test": "node test/scanner.test.js",
+    "demo": "node src/demo.js"
+  },
+  "dependencies": {
+    "@1claw/sdk": "^0.63.21",
+    "@modelcontextprotocol/sdk": "^1.0.0"
+  }
+}

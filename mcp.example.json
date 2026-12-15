@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "clawgate": {
+      "command": "node",
+      "args": ["/absolute/path/to/clawgate/src/mcp-server.js"],
+      "env": {
+        "ONECLAW_VAULT_ID": "your-vault-uuid",
+        "CLAWGATE_KEYCHAIN_SERVICE": "clawgate-1claw"
+      }
+    }
+  }
+}
